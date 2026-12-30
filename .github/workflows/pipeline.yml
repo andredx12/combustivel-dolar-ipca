@@ -1,0 +1,45 @@
+name: Pipeline
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 11 * * 1" # toda segunda, 2h depois do anp-incremental
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Testes
+        run: pytest -q
+
+      - name: Rodar pipeline
+        run: python src/pipeline.py
+
+      # deixo o banco pronto para baixar, sempre com o mês mais novo
+      - name: Publicar dados
+        run: |
+          gh release view dados > /dev/null 2>&1 || gh release create dados \
+            --title "Dados atualizados" \
+            --notes "Preços da ANP com dólar e IPCA do Banco Central, atualizado toda semana."
+          gh release upload dados data/silver/mensal.parquet data/gold/combustivel_macro.duckdb --clobber
