@@ -41,5 +41,5 @@ jobs:
         run: |
           gh release view dados > /dev/null 2>&1 || gh release create dados \
             --title "Dados atualizados" \
-            --notes "Preços da ANP com dólar e IPCA do Banco Central, atualizado toda semana."
+            --notes "Cruzo os preços da ANP com o dólar e o IPCA do Banco Central. Atualizo toda semana."
           gh release upload dados data/silver/mensal.parquet data/gold/combustivel_macro.duckdb --clobber
