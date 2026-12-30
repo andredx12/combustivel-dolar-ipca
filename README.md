@@ -73,7 +73,7 @@ pytest
 python src/pipeline.py
 ```
 
-A análise com os gráficos está em [`notebooks/analise.ipynb`](notebooks/analise.ipynb).
+A análise com os gráficos está em [`notebooks/analise.ipynb`](notebooks/analise.ipynb) e também no [Kaggle](https://www.kaggle.com/code/andeklekkdk/combustivel-x-dolar-x-ipca).
 
 ## Tecnologias que usei
 
